@@ -157,26 +157,31 @@ def build_prompt(query: str, retrieved: List[Tuple[Chunk, float]]) -> str:
 def generate_answer(query: str, retrieved: List[Tuple[Chunk, float]],
                      api_key: str = None) -> str:
     """
-    Generate an answer using OpenAI's chat completion API if an API key is
-    available (either passed in or via the OPENAI_API_KEY environment
-    variable). Falls back to a simple extractive answer (just showing the
-    retrieved context) if no key is configured, so the pipeline still works
-    end-to-end without any paid API.
+    Generate an answer using Groq's free chat completion API (OpenAI-compatible)
+    if an API key is available (either passed in or via the GROQ_API_KEY
+    environment variable). Falls back to a simple extractive answer (just
+    showing the retrieved context) if no key is configured, so the pipeline
+    still works end-to-end without any API key at all.
+
+    Groq offers a generous free tier with no credit card required:
+    https://console.groq.com/keys
     """
-    api_key = api_key or os.getenv("OPENAI_API_KEY")
+    api_key = api_key or os.getenv("GROQ_API_KEY")
     prompt = build_prompt(query, retrieved)
 
     if not api_key:
         # Fallback: no LLM available -> return the raw retrieved context
-        fallback = ["⚠️ لم يتم ضبط مفتاح OpenAI API، فيما يلي أقرب المقاطع من المصدر:\n"]
+        fallback = ["⚠️ لم يتم ضبط مفتاح Groq API، فيما يلي أقرب المقاطع من المصدر:\n"]
         for chunk, score in retrieved:
             fallback.append(f"- ({chunk.source}, تشابه={score:.2f}): {chunk.text[:300]}...")
         return "\n".join(fallback)
 
     from openai import OpenAI
-    client = OpenAI(api_key=api_key)
+    # Groq exposes an OpenAI-compatible endpoint, so we can reuse the same
+    # client library and just point it at Groq's base_url instead.
+    client = OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1")
     response = client.chat.completions.create(
-        model="gpt-4o-mini",
+        model="llama-3.3-70b-versatile",
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": prompt},
@@ -184,6 +189,7 @@ def generate_answer(query: str, retrieved: List[Tuple[Chunk, float]],
         temperature=0.2,
     )
     return response.choices[0].message.content.strip()
+
 
 
 # ---------------------------------------------------------------------------

@@ -45,12 +45,16 @@ st.caption("نظام RAG (Retrieval-Augmented Generation) — اسأل أي سؤ
 with st.sidebar:
     st.header("⚙️ الإعدادات")
     api_key_input = st.text_input(
-        "مفتاح OpenAI API (اختياري)",
+        "مفتاح Groq API (مجاني - بدون بطاقة ائتمان)",
         type="password",
-        help="لو سبتها فاضية، النظام هيرجعلك أقرب المقاطع النصية بدل إجابة مصاغة بالكامل.",
+        help="احصل على مفتاح مجاني من console.groq.com/keys. لو سبتها فاضية، النظام هيرجعلك أقرب المقاطع النصية بدل إجابة مصاغة بالكامل.",
     )
     if api_key_input:
-        os.environ["OPENAI_API_KEY"] = api_key_input
+        os.environ["GROQ_API_KEY"] = api_key_input
+
+    st.markdown(
+        "[🔑 احصل على مفتاح Groq مجاني من هنا](https://console.groq.com/keys)"
+    )
 
     k = st.slider("عدد المقاطع المسترجعة (Top-K)", min_value=1, max_value=5, value=TOP_K)
 
