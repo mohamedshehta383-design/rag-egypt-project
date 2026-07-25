@@ -26,12 +26,101 @@ st.set_page_config(
 # ---------------------------------------------------------------------------
 st.markdown(
     """
-    <style>
-    .stApp, .stMarkdown, .stTextInput, p, h1, h2, h3 {
-        direction: rtl;
-        text-align: right;
-    }
-    </style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap');
+
+html, body, [class*="css"] {
+    direction: rtl;
+    font-family: 'Cairo', sans-serif;
+}
+
+.stApp {
+    background: radial-gradient(ellipse at top, #0d211c 0%, #06120f 60%);
+    color: #ece1c8;
+}
+
+h1, h2, h3 {
+    font-family: 'Amiri', serif !important;
+    color: #e8c874 !important;
+    text-align: right;
+}
+
+h1 {
+    position: relative;
+    padding: 18px 24px !important;
+    border: 2px solid #c9a227;
+    border-radius: 40px;
+    background: linear-gradient(180deg, rgba(201,162,39,0.08), rgba(0,0,0,0));
+    box-shadow: 0 0 18px rgba(201,162,39,0.35), inset 0 0 12px rgba(201,162,39,0.15);
+}
+
+h1::before {
+    content: "𓋹 𓂀 𓆣";
+    display: block;
+    font-size: 0.35em;
+    letter-spacing: 10px;
+    color: #2b8c7c;
+    text-align: center;
+    margin-bottom: 6px;
+    opacity: 0.85;
+}
+
+h1::after {
+    content: "";
+    display: block;
+    height: 2px;
+    margin-top: 14px;
+    background: linear-gradient(90deg, transparent, #e8c874, transparent);
+    animation: scanline 3s linear infinite;
+}
+
+@keyframes scanline {
+    0%   { opacity: 0.2; transform: scaleX(0.3); }
+    50%  { opacity: 1;   transform: scaleX(1); }
+    100% { opacity: 0.2; transform: scaleX(0.3); }
+}
+
+p {
+    color: #c9bfa3 !important;
+    text-align: right;
+}
+
+section[data-testid="stSidebar"] {
+    background: #0a1a17;
+    border-left: 1px solid #c9a227;
+}
+
+section[data-testid="stSidebar"] * {
+    color: #ece1c8 !important;
+}
+
+[data-testid="stChatMessage"] {
+    background: #0d211c !important;
+    border: 1px solid #2b8c7c;
+    border-radius: 14px !important;
+    box-shadow: 0 0 10px rgba(43,140,124,0.25);
+}
+
+[data-testid="stChatInput"] textarea,
+.stTextInput input {
+    background-color: #0a1a17 !important;
+    color: #ece1c8 !important;
+    border: 1px solid #c9a227 !important;
+    border-radius: 24px !important;
+}
+
+button {
+    background-color: #16332c !important;
+    color: #e8c874 !important;
+    border: 1px solid #c9a227 !important;
+    border-radius: 20px !important;
+}
+
+hr {
+    border-color: #2b8c7c !important;
+    opacity: 0.4;
+}
+</style>
     """,
     unsafe_allow_html=True,
 )
